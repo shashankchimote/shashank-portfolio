@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shashank | Interactive Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b0f1a;
+      color: #eaeaea;
+      overflow-x: hidden;
+    }
+
+    /* ---------- HERO ---------- */
+    header {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0b0f1a;
+    }
+
+    #matrix {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 50px;
+      background: rgba(11, 15, 26, 0.75);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      font-size: 3.2rem;
+    }
+
+    header span { color: #4cc9f0; }
+
+    header p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      opacity: 0.85;
+    }
+
+    
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 100px 10%;
+      margin-bottom: 80px;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 50px; /* more gap after section title */
+      color: #4cc9f0;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about p {
+      max-width: 750px;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    /* ---------- SKILLS ---------- */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+    }
+
+    .skill-box {
+      background: #11162a;
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: linear-gradient(135deg, #1b263b, #11162a);
+      box-shadow: 0 15px 40px rgba(76, 201, 240, 0.15);
+    }
+
+    /* ---------- PROJECTS (HORIZONTAL SCROLL) ---------- */
+    .projects-wrapper {
+      display: flex;
+      gap: 30px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .projects-wrapper::-webkit-scrollbar { height: 8px; }
+    .projects-wrapper::-webkit-scrollbar-thumb {
+      background: #4cc9f0;
+      border-radius: 10px;
+    }
+
+    .project-card {
+      min-width: 300px;
+      background: #11162a;
+      padding: 30px;
+      border-radius: 20px;
+      scroll-snap-align: start;
+      transition: 0.4s;
+      cursor: pointer;
+      position: relative;
+      border: 1px solid rgba(76, 201, 240, 0.15);
+    }
+
+    .project-card:hover {
+      transform: scale(1.08);
+      box-shadow:
+        0 0 15px rgba(76, 201, 240, 0.35),
+        0 0 35px rgba(76, 201, 240, 0.25),
+        0 0 60px rgba(76, 201, 240, 0.15);
+    }
+
+    .project-card::after {
+      content: "View Details →";
+      position: absolute;
+      bottom: 20px;
+      right: 25px;
+      font-size: 0.8rem;
+      color: #4cc9f0;
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .project-card:hover::after { opacity: 1; }
+
+    /* ---------- BLOG ---------- */
+    .blog-card {
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #1b263b, #0b0f1a);
+      padding: 30px;
+      border-radius: 22px;
+      max-width: 700px;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(76, 201, 240, 0.2);
+    }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      margin-bottom: 15px;
+    }
+
+    .contact a {
+      color: #4cc9f0;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #080b14;
+      opacity: 0.8;
+    }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 768px) {
+      header h1 { font-size: 2.4rem; }
+      section {
+        padding: 80px 6%;
+        margin-bottom: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <canvas id="matrix"></canvas>
+  <div class="hero-content">
+    <h1>Hi, I'm <span>Shashank</span></h1>
+    <p>Python Developer • ML & Quant Enthusiast</p>
+
+    
+  </div>
+</header>
+
+<section class="about reveal">
+  <h2>About Me</h2>
+  <p>
+    I'm a Data Science graduate passionate about Machine Learning, Quantitative Finance, and system-level problem solving.
+    I enjoy building logical real-world systems in Python, experimenting with data-driven ideas, and turning concepts into scalable products.
+  </p>
+</section>
+
+<section class="reveal">
+  <h2>Education</h2>
+
+  <div class="blog-card" style="max-width:500px;">
+    <h3>B.Tech in Data Science</h3>
+    <p>
+      <strong>National Institute of Technology, Jalandhar</strong><br>
+      Focused on data-driven systems, programming, and analytical problem solving.
+    </p>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill-box">Python</div>
+    <div class="skill-box">NumPy</div>
+    <div class="skill-box">OOP</div>
+    <div class="skill-box">Problem Solving</div>
+    <div class="skill-box">Analytical Thinking</div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Projects</h2>
+  <div class="projects-wrapper">
+
+    <div class="project-card">
+      <h3>Bus / Train Booking System</h3>
+      <p>
+        Seat allocation system inspired by Indian Railways using overlapping route logic to prevent double booking.
+        Designed with OOP principles in Python.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <h3>E‑Rickshaw Location Finder</h3>
+      <p>
+        Wi‑Fi based location approximation system as a low‑cost alternative to GPS.
+        Uses signal strength mapping for urban mobility tracking.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <h3>Rental Platform Website</h3>
+      <p>
+        Peer‑to‑peer rental marketplace for items and services with location‑based discovery
+        and scalable product design.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>Experience</h2>
+
+  <div class="blog-card" style="margin-bottom:20px;">
+    <h3>Founder — EVM Studio</h3>
+    <p>
+      Built and led a digital marketing team delivering branding, content strategy,
+      and online growth solutions for clients.
+    </p>
+  </div>
+
+  <div class="blog-card">
+    <h3>Content Head Intern — Leadlly Pvt. Ltd.</h3>
+    <p>
+      Led content strategy, ideation, and execution while coordinating with marketing
+      and growth teams during internship.
+    </p>
+  </div>
+</section>
+
+<section class="contact reveal">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:shashankchimote@gmail.com">shashankchimote@gmail.com</a></p>
+  <p>
+    <a href="https://linkedin.com/in/shashank-chimote-a7338b358" target="_blank">LinkedIn</a>
+    <a href="https://github.com/shashankchimote" target="_blank">GitHub</a>
+    <a href="https://leetcode.com/u/shashank_96/" target="_blank">LeetCode</a>
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 Shashank | Designed with logic ⚡</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  window.addEventListener('scroll', () => {
+    reveals.forEach(r => {
+      const top = r.getBoundingClientRect().top;
+      if (top < window.innerHeight - 120) r.classList.add('active');
+    });
+  });
+
+  // Matrix rain animation
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = '10101001 01010110 11001010 01010101';
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(11, 15, 26, 0.15)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#4cc9f0';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters[Math.floor(Math.random() * letters.length)];
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 35);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
